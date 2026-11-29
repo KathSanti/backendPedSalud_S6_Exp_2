@@ -6,40 +6,30 @@ API REST para citas, expedientes médicos, mascotas y ventas. Autentica con **JW
 
 ---
 
-## Arquitectura y estructura del proyecto
+## Arquitectura
 
-Cada capa muestra sus clases en `src/main/java/com/petsalud/backendpetsalud/` y lo que hace cada una. Una petición recorre las capas de arriba hacia abajo.
+El proyecto sigue una arquitectura por capas. Todo el código está en `src/main/java/com/petsalud/backendpetsalud/` y cada petición pasa por las capas en este orden:
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 560, "nodeSpacing": 30, "rankSpacing": 36}}}%%
-flowchart TB
-    cliente(["<b>Cliente</b> · Postman / Frontend"])
-
-    mon["<b>monitoreo</b> — detecta ataques<br/><b>SuspiciousActivityFilter</b> · revisa la URL (SQLi, XSS, traversal)<br/><b>SuspiciousActivityService</b> · registra eventos y fuerza bruta"]
-
-    sec["<b>security</b> — quién eres<br/><b>JwtFilter</b> · lee el token Bearer de cada petición<br/><b>JwtService</b> · firma y valida el token<br/><b>UsuarioDetailsService</b> · carga el usuario y su rol<br/><b>SecurityConfig</b> · rutas públicas, stateless, BCrypt"]
-
-    ctrl["<b>controller</b> — qué puedes hacer<br/><b>CitaController, MascotaController, …</b> · endpoints con @PreAuthorize<br/><b>AccesoRecursos</b> · ¿el recurso es del cliente? (anti-IDOR)<br/><b>dto</b> · entrada validada, salida sin password<br/><b>GlobalExceptionHandler</b> · errores en JSON: 400, 401, 403, 404, 409"]
-
-    srv["<b>service</b> — reglas de negocio<br/><b>CitaServiceImpl, VentaServiceImpl, …</b> · horarios, stock, estados<br/><b>ValidadorMascota, ValidadorExpediente, …</b> · datos obligatorios"]
-
-    repo["<b>repository + entity</b> — los datos<br/><b>CitaRepository, VentaRepository, …</b> · Spring Data JPA<br/><b>Cita, Mascota, Venta, Rol, …</b> · entidades JPA y enums<br/><b>DataInitializer</b> (config) · usuarios de prueba al iniciar"]
-
-    db[("<b>MySQL</b>")]
-
-    cliente -->|"Bearer JWT"| mon
-    mon --> sec
-    sec --> ctrl
-    ctrl --> srv
-    srv --> repo
-    repo --> db
-
-    classDef capa fill:#eef4fb,stroke:#4a78b0,stroke-width:1.5px,color:#1c2b3a
-    classDef extremo fill:#ffffff,stroke:#4a78b0,stroke-width:1.5px,color:#1c2b3a
-    class mon,sec,ctrl,srv,repo capa
-    class cliente,db extremo
+flowchart LR
+    A[Cliente] --> B[Filtros de seguridad]
+    B --> C[Controller]
+    C --> D[Service]
+    D --> E[Repository]
+    E --> F[(MySQL)]
 ```
 
+| Paquete | Qué hace |
+|---|---|
+| `monitoreo` | Revisa las peticiones antes que todo y bloquea URLs sospechosas (inyección SQL, XSS). También registra eventos sospechosos, como muchos intentos de login fallidos. |
+| `security` | Configuración de Spring Security y manejo del JWT. Aquí está `AccesoRecursos`, que revisa que un cliente solo pueda ver sus propias mascotas, citas y ventas. |
+| `controller` | Endpoints de la API. Cada uno tiene un `@PreAuthorize` con los roles que pueden usarlo. |
+| `dto` | Datos de login y registro, y la respuesta del usuario sin la contraseña. |
+| `exception` | Excepciones propias y `GlobalExceptionHandler`, que devuelve los errores en JSON. |
+| `service` | Reglas de negocio: horarios de citas, stock, estados, etc. Aquí también están los validadores de mascota, expediente y usuario. |
+| `repository` | Interfaces de Spring Data JPA para acceder a la base de datos. |
+| `entity` | Entidades JPA (`Usuario`, `Mascota`, `Cita`, `Venta`...) y los enums `Rol` y `EstadoCita`. |
+| `config` | `DataInitializer`, que crea los usuarios de prueba al levantar la aplicación. |
 Otros archivos:
 
 | Ruta | Para qué sirve |
