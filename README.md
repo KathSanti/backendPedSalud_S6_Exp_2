@@ -96,22 +96,23 @@ Públicos: `POST /api/auth/login` y `POST /api/usuarios/registro`. Sin token →
 | Resultado XML por clase | `target/surefire-reports/` |
 | Cobertura HTML | `target/site/jacoco/index.html` (el build falla si una clase crítica baja del 80 %) |
 
-### Entidades clave · semana 6
+### Entidades clave (semana 6)
 
 | Clase | Pruebas | Qué valida |
 |---|---|---|
 | `CitaServiceImplTest` | 18 | Fechas, cruces, sobrecarga, estados |
-| `EstadoCitaTest` | 10 | Las 9 combinaciones de estado |
-| `CitaAutorizacionTest` | 11 | Quién agenda, cancela y cambia estados |
-| `ExpedienteMedicoServiceImplTest` | 11 | Registro completo, firmante VETERINARIO |
-| `ExpedienteAutorizacionTest` | 11 | Solo VETERINARIO crea; cliente ve solo lo suyo |
+| `EstadoCitaTest` | 3 | Transiciones permitidas y estados finales |
+| `CitaAutorizacionTest` | 5 | Quién agenda y quién cambia el estado |
+| `ExpedienteMedicoServiceImplTest` | 11 | Registro completo; solo un VETERINARIO puede guardarlo |
+| `ExpedienteAutorizacionTest` | 5 | Solo VETERINARIO crea; cliente ve solo lo suyo |
 | `MascotaTest` | 3 | Cálculo de la edad |
 | `ValidadorMascotaTest` | 11 | Datos obligatorios y fecha futura |
 | `MascotaServiceImplTest` | 10 | Asignación al dueño, citas y expedientes |
 | `VentaServiceImplTest` | 17 | Cliente, stock, total, productos repetidos |
 | `VentaAutorizacionTest` | 11 | Permisos por rol y por dueño |
+| `ProductoServiceImplTest` | 7 | Productos por categoría y stock bajo |
 
-### Seguridad y usuarios · semanas 4 y 5
+### Seguridad y usuarios (semanas 4 y 5)
 
 | Clase | Pruebas | Qué valida |
 |---|---|---|
