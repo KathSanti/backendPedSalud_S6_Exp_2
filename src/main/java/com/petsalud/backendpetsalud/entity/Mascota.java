@@ -2,6 +2,8 @@ package com.petsalud.backendpetsalud.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -32,10 +34,11 @@ public class Mascota {
     @NotBlank (message = "La especie de la mascota es obligatoria")
     private String especie;
 
-    @NotBlank 
+    @NotBlank (message = "La raza de la mascota es obligatoria")
     private String raza;
 
-    @NotBlank (message = "La Fecha de nacimiento de la mascota es obligatoria")
+    @NotNull (message = "La Fecha de nacimiento de la mascota es obligatoria")
+    @PastOrPresent (message = "La fecha de nacimiento no puede ser futura")
     private LocalDate fechaNacimiento;
 
     private String sexo;
