@@ -21,15 +21,17 @@ flowchart LR
 
 | Paquete | Qué hace |
 |---|---|
-| `monitoreo` | Revisa las peticiones antes que todo y bloquea URLs sospechosas (inyección SQL, XSS). También registra eventos sospechosos, como muchos intentos de login fallidos. |
+| `monitoreo` | Revisa las peticiones antes que todo y bloquea URLs sospechosas (inyección SQL, XSS). Registra eventos sospechosos, como muchos intentos de login fallidos. |
 | `security` | Configuración de Spring Security y manejo del JWT. Aquí está `AccesoRecursos`, que revisa que un cliente solo pueda ver sus propias mascotas, citas y ventas. |
-| `controller` | Endpoints de la API. Cada uno tiene un `@PreAuthorize` con los roles que pueden usarlo. |
+| `controller` | Endpoints de la API. Cada uno tiene `@PreAuthorize` con los roles que pueden usarlo. |
 | `dto` | Datos de login y registro, y la respuesta del usuario sin la contraseña. |
 | `exception` | Excepciones propias y `GlobalExceptionHandler`, que devuelve los errores en JSON. |
 | `service` | Reglas de negocio: horarios de citas, stock, estados, etc. Aquí también están los validadores de mascota, expediente y usuario. |
 | `repository` | Interfaces de Spring Data JPA para acceder a la base de datos. |
 | `entity` | Entidades JPA (`Usuario`, `Mascota`, `Cita`, `Venta`...) y los enums `Rol` y `EstadoCita`. |
 | `config` | `DataInitializer`, que crea los usuarios de prueba al levantar la aplicación. |
+
+
 Otros archivos:
 
 | Ruta | Para qué sirve |
