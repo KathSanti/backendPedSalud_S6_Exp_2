@@ -1,12 +1,14 @@
 package com.petsalud.backendpetsalud.controller;
 
 import com.petsalud.backendpetsalud.entity.ExpedienteMedico;
+import com.petsalud.backendpetsalud.security.UsuarioDetails;
 import com.petsalud.backendpetsalud.service.ExpedienteMedicoService;
 
 import lombok.AllArgsConstructor;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -44,10 +46,10 @@ public class ExpedienteMedicoController {
     @PreAuthorize("hasAnyRole('VETERINARIO','ADMIN')")
     @PostMapping
     public ResponseEntity<ExpedienteMedico> agregarRegistro(
+            @AuthenticationPrincipal UsuarioDetails veterinario,
             @RequestParam Long mascotaId,
-            @RequestParam Long veterinarioId,
             @RequestBody ExpedienteMedico registro) {
-        ExpedienteMedico nuevoRegistro = expedienteMedicoService.agregarRegistro(mascotaId, veterinarioId, registro);
+        ExpedienteMedico nuevoRegistro = expedienteMedicoService.agregarRegistro(mascotaId, veterinario.getId(), registro);
         return ResponseEntity.ok(nuevoRegistro);
     }
 
